@@ -3,9 +3,11 @@ services:
     name: learning-platform
     runtime: node
     buildCommand: npm install
-    startCommand: node server.js
+    startCommand: node src/server.js
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 3000
+      - key: NODE_VERSION
+        value: "20"

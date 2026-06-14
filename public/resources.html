@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WT Drive - Resources</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #3b82f6;
+            --accent: #8b5cf6;
+            --bg: #0f172a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%);
+            color: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 5rem;
+        }
+
+        .glass-nav {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .hero-section {
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .search-input {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            padding: 1rem 1.5rem 1rem 3rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .category-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .category-title i {
+            color: var(--secondary);
+        }
+
+        .resource-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.25rem;
+            height: 100%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--secondary);
+            box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.5);
+            color: white;
+        }
+
+        .file-icon {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .icon-pdf {
+            color: #ef4444;
+        }
+
+        .icon-pptx {
+            color: #f97316;
+        }
+
+        .file-info {
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .file-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-meta {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .badge-type {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 700;
+        }
+
+        .btn-back {
+            color: #94a3b8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .btn-back:hover {
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="glass-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <div class="fw-bold fs-5">WT <span class="text-primary">Drive</span></div>
+            <div style="width: 100px;"></div> <!-- Spacer for symmetry -->
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero-section animate-fade">
+            <h1>Cloud Resources</h1>
+            <p class="text-muted">Explore and download materials directly from the WT Google Drive.</p>
+        </header>
+
+        <div class="search-container position-relative animate-fade delay-1">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search materials..."
+                id="searchInput">
+        </div>
+
+        <!-- HandWritten Section -->
+        <section class="mb-5 animate-fade delay-2">
+            <h2 class="category-title"><i class="fas fa-pen-nib"></i> HandWritten Notes</h2>
+            <div class="row g-3" id="handwritten-list">
+                <!-- Unit 1 -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/14ETkz779Ht4oPlraQrRiYCLX254q2WEE/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit_1</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Handwritten</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Unit 2 -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1xgRJdwQ2rQeOwr9b5likp23K1r6p8iYG/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit_2</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Handwritten</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Unit 3 NoSql -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1zJsYsxbj_9G9tSA5d1UYjgfBKIsFtHDN/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit_3 (NoSql)</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Handwritten</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Unit 3 Sql -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1VjMHh20nDBzxLBJVrNMFhsTbOWXm0_iZ/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit_3 (Sql)</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Handwritten</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Unit 4 Git -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://docs.google.com/presentation/d/1-6dXNChwJtzRzHkkNKMp1NDJ_SXiG_Vt/edit?usp=drive_link&ouid=117082024240898870738&rtpof=true&sd=true" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint icon-pptx"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit_4 (Git)</div>
+                            <div class="file-meta"><span class="badge-type">PPTX</span> • Presentation</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Unit 4 JQuery -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1-1wfnwmw48Cjqf2TdI18CBySP-KK_Ba5/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit_4 (JQuery)</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Handwritten</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Unit 5 -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/10LVFNXvq_doGcoqwb2aaDBO0qtAVz_Hw/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">UNIT_5</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Handwritten</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Unit 6 -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1rDvcURfW8QWbvfpYOi14oGq9kLO5xuAo/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit_6</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Handwritten</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Material Section -->
+        <section class="mb-5 animate-fade delay-3">
+            <h2 class="category-title"><i class="fas fa-book"></i> Study Material</h2>
+            <div class="row g-3" id="material-list">
+                <!-- BootStrap -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1Ve5f1Re56Pt1IqNipvDFkolErjrV5HpY/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">BootStrap</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Official Docs</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- DatabaseConnectivity -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1ga4VnnqDWOKXnRUDv1kOixoqDMm3g_Vq/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">DatabaseConnectivity</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Tutorial</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Git&Github -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1EXMRiGERRGWVlpL9b_Y5BiVFuz3GZVw3/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Git & Github</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Guide</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Jquery -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1lyVbiNqYRNuhl5vgFhldy20L8P9dtx7y/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Jquery</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Material</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Js -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1YL4A9BeBDv9AnFNLE8OW5ZMEqrVl5GzA/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Javascript</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Material</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- PHP -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1OqHXcjtGvH4YU_OkKJcE9TZdwje6ZPMe/view?usp=drive_link" class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">PHP</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Material</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- RKV Section -->
+        <section class="mb-5 animate-fade delay-3">
+            <h2 class="category-title"><i class="fas fa-graduation-cap"></i> RKV Resources</h2>
+            <div class="row g-3" id="rkv-list">
+                <!-- unit -4 wt -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1OlFdlkbIglBX1WZSrxC-XOQryfJhjMsl/view?usp=drive_link"
+                        class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit 4 WT</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • RKV Notes</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Unit-3 PPT -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://docs.google.com/presentation/d/1_gDuAy-PtennISIvQ0iH8eO8fsNzVk42/view?usp=drive_link"
+                        class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint icon-pptx"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit-3</div>
+                            <div class="file-meta"><span class="badge-type">PPTX</span> • RKV Notes</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Unit-4 PPT -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://docs.google.com/presentation/d/1YZYBKh2MYjbRAma581XPA5dAFMFtss7B/view?usp=drive_link"
+                        class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint icon-pptx"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">Unit-4</div>
+                            <div class="file-meta"><span class="badge-type">PPTX</span> • RKV Notes</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- WT Unit-1 Final -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1EQFgimuojU9aeqMsr0N0TmFiydzegvQC/view?usp=drive_link"
+                        class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">WT Unit-1 Final</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Final Revision</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- WT Unit-2 Final -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1RaM0k5_65h02C3Y9dn2QIu_6RwNyzEc7/view?usp=sharing"
+                        class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">WT Unit-2 Final</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Final Revision</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other -->
+        <section class="animate-fade delay-3">
+            <h2 class="category-title"><i class="fas fa-book"></i> Some More Resources</h2>
+            <div class="row g-3" id="other-list">
+                <!-- PHP_Mid_Exam_Study_Guide.pdf -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1MMMDe7HiqRT1KNwHdMOQWhR3N5Z5zeD8/view?usp=drive_link"
+                        class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-pdf icon-pdf"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">PHP_Mid_Exam_Study_Guide</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Other</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- PHP_Unit2_MCQ -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://drive.google.com/file/d/1rRgPgAC1g0pImPoC-xWlfDyjxCv1_RR-/view?usp=drive_link"    class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint icon-pptx"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">PHP_Unit2_MCQ</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Other</div>
+                        </div>
+                    </a>
+                </div>
+                <!-- PHP_Unit2_QuickRevision. -->
+                <div class="col-md-6 col-lg-4 resource-item">
+                    <a href="https://docs.google.com/document/d/1yvQhFt14Wa4UfqLG6Lj5tFSzDH9jITDm/edit?usp=sharing&ouid=117082024240898870738&rtpof=true&sd=true"
+                        class="resource-card">
+                        <div class="file-icon"><i class="fas fa-file-powerpoint icon-pptx"></i></div>
+                        <div class="file-info">
+                            <div class="file-name">PHP_Unit2_QuickRevision.</div>
+                            <div class="file-meta"><span class="badge-type">PDF</span> • Other</div>
+                        </div>
+                    </a>
+                </div>
+                
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const resourceItems = document.querySelectorAll('.resource-item');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            resourceItems.forEach(item => {
+                const name = item.querySelector('.file-name').textContent.toLowerCase();
+                const meta = item.querySelector('.file-meta').textContent.toLowerCase();
+                if (name.includes(term) || meta.includes(term)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Hide section headers if no items visible in that section
+            document.querySelectorAll('section').forEach(section => {
+                const visibleItems = section.querySelectorAll('.resource-item[style="display: block;"]').length;
+                const allItems = section.querySelectorAll('.resource-item').length;
+
+                // If search input is empty, reset display
+                if (term === '') {
+                    section.style.display = 'block';
+                    return;
+                }
+
+                // If no items are visible and term is not empty
+                if (visibleItems === 0) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+        });
+    </script>
+
+    <footer style="background: rgba(255,255,255,0.03); border-top: 1px solid rgba(255,255,255,0.08); color: #94a3b8; padding: 1.5rem 0 1rem; margin-top: 3rem;">
+        <div class="container text-center">
+            <h6 style="color: #e2e8f0; font-weight: 700; margin-bottom: 0.5rem;">📢 Disclaimer</h6>
+            <p style="font-size: 0.8rem; line-height: 1.5; margin-bottom: 0;">
+                This platform is intended <strong style="color: #e2e8f0;">solely for educational and learning purposes</strong>. 
+                None of the resources, materials, or content available on this website are for sale or commercial use. 
+                All materials are shared in good faith to help students learn and grow. 
+                If any of the resources hosted here belong to you and you would like them removed, 
+                please kindly reach out to us at 
+                <a href="mailto:bing18396@gmail.com" style="color: #60a5fa; text-decoration: none; font-weight: 600;">bing18396@gmail.com</a> 
+                and we will take them down promptly. We respect all intellectual property rights.
+            </p>
+            <hr style="border-color: rgba(255,255,255,0.06); margin: 1rem 0 0.5rem;">
+            <small>&copy; 2026 WT Drive. Built for interactive learning.</small>
+        </div>
+    </footer>
+</body>
+
+</html>

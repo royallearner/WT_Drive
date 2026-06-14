@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Learning Platform for Web Development - HTML, CSS, JavaScript, PHP, Bootstrap, Node.js">
+  <title>WT Drive - Interactive Web Technology Learning Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="top-navbar" id="navbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">☰</button>
+    <a href="/" class="brand">📚 WT<span>Drive</span></a>
+    <div class="unit-tabs" id="unitTabs">
+      <!-- Populated by JS -->
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header" id="sidebarTitle">Select a Unit</div>
+    <div id="topicList">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <div class="welcome-banner fade-in">
+      <h1>Welcome to WT Drive 🚀</h1>
+      <p>Your interactive platform for mastering web technologies subject. Select a unit above to get started!</p>
+    </div>
+    <div id="questionsContainer"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+
+  <footer id="siteFooter" style="margin-left: var(--sidebar-w, 0); background: #1e293b; color: #94a3b8; padding: 1rem 1.5rem 0.5rem;">
+    <div class="container-fluid text-center">
+      <h6 style="color: #e2e8f0; font-weight: 700; margin-bottom: 0.5rem;">📢 Disclaimer</h6>
+      <p style="font-size: 0.8rem; line-height: 1.5; margin-bottom: 0; max-width: 800px; margin-left: auto; margin-right: auto;">
+        This platform is intended <strong style="color: #e2e8f0;">solely for educational and learning purposes</strong>. 
+        None of the resources, materials, or content available on this website are for sale or commercial use. 
+        All materials are shared in good faith to help students learn and grow. 
+        If any of the resources hosted here belong to you and you would like them removed, 
+        please kindly reach out to us at 
+        <a href="mailto:bing18396@gmail.com" style="color: #60a5fa; text-decoration: none; font-weight: 600;">bing18396@gmail.com</a> 
+        and we will take them down promptly. We respect all intellectual property rights.
+      </p>
+      <hr style="border-color: rgba(255,255,255,0.08); margin: 0.75rem 0 0.5rem;">
+      <small>&copy; 2026 WT Drive. Built for interactive learning.</small>
+    </div>
+  </footer>
+</body>
+</html>
+

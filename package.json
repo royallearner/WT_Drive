@@ -2,10 +2,10 @@
     "name": "learning-platform",
     "version": "1.0.0",
     "description": "Interactive Learning Platform - W3Schools inspired",
-    "main": "server.js",
+    "main": "src/server.js",
     "scripts": {
-        "start": "node server.js",
-        "dev": "node server.js"
+        "start": "node src/server.js",
+        "dev": "node src/server.js"
     },
     "dependencies": {
         "better-sqlite3": "^11.0.0",

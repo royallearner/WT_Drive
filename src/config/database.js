@@ -1,12 +1,9 @@
-/**
- * Database initialization and seeding for Learning Platform.
- * Uses better-sqlite3 for synchronous SQLite operations.
- */
 const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
 
-const DB_PATH = path.join(__dirname, '..', 'learning.db');
+const DB_PATH = path.join(__dirname, '..', '..', 'data', 'learning.db');
+const SEED_PATH = path.join(__dirname, '..', '..', 'data', 'seed_data.json');
 
 function getDb() {
     const db = new Database(DB_PATH);
@@ -16,6 +13,12 @@ function getDb() {
 }
 
 function initDb() {
+    // Check if data dir exists
+    const dataDir = path.dirname(DB_PATH);
+    if (!fs.existsSync(dataDir)) {
+        fs.mkdirSync(dataDir, { recursive: true });
+    }
+
     const db = getDb();
 
     // Create tables
@@ -43,25 +46,25 @@ function initDb() {
       code_lang TEXT DEFAULT 'html',
       FOREIGN KEY (topic_id) REFERENCES topics(id)
     );
+
+
   `);
 
     // Check if already seeded
     const count = db.prepare('SELECT COUNT(*) as c FROM units').get();
     if (count.c > 0) {
-        console.log('Database already seeded.');
         db.close();
         return;
     }
 
     // Seed from JSON
-    const seedPath = path.join(__dirname, '..', 'seed_data.json');
-    if (!fs.existsSync(seedPath)) {
-        console.error('seed_data.json not found! Run generate_all_content.py first.');
+    if (!fs.existsSync(SEED_PATH)) {
+        console.error('seed_data.json not found! Run seed generation first.');
         db.close();
         return;
     }
 
-    const units = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+    const units = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8'));
 
     const insertUnit = db.prepare('INSERT INTO units (name, sort_order) VALUES (?, ?)');
     const insertTopic = db.prepare('INSERT INTO topics (unit_id, name, sort_order) VALUES (?, ?, ?)');

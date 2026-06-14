@@ -390,6 +390,7 @@ tr:hover td { background-color: #f8f9fa; }
   .sidebar { transform: translateX(-100%); }
   .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
   .main-content { margin-left: 0; padding: 16px; }
+  #siteFooter { margin-left: 0; }
   .unit-tabs { display: none; }
   .unit-tabs.show { display: flex; flex-direction: column; position: absolute; top: var(--navbar-h); left: 0; right: 0; background: var(--accent); padding: 8px; z-index: 999; }
   .question-body { padding: 16px; }
