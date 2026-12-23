@@ -103,13 +103,22 @@ sequenceDiagram
 
 ## 🤝 Contributing
 
-If you want to contribute to this project or develop new features, feel free to **clone the repository** and raise a **Pull Request**! 
+If you want to contribute to this project or develop new features, please read our [Contributing Guide](CONTRIBUTING.md), **clone the repository**, and raise a **Pull Request**!
 
 When submitting a Pull Request, please make sure to include your details and a clear description of the changes you've made directly in the request. All contributions are highly appreciated!
+
+---
+
+## 📄 License
+
+The source code of this project is licensed under the [MIT License](LICENSE).
+
+> **Note:** Third-party study materials, handwritten notes, and external Google Drive resources linked on the Cloud Resources page are **not** covered by the MIT License and are shared solely for **educational and non-commercial purposes**. For removal or IP requests, please contact `royalalearner@gmail.com`.
 
 <br/>
 <div align="center">
   <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=for-the-badge" alt="PRs Welcome" />
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License" />
   <img src="https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red.svg?style=for-the-badge" alt="Open Source Love" />
   <br>
   <img src="https://img.shields.io/badge/Made%20by-RGUKTians-8A2BE2?style=for-the-badge" alt="Made by RGUKTians" /> 
